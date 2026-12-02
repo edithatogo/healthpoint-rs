@@ -205,5 +205,21 @@
     "monitor-mcp-so-created-status-for-public-listing",
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
-  "latest_checkpoint": "conductor/checkpoints/2026-06-30-release-distribution-external-gates.md"
+  "latest_checkpoint": "conductor/checkpoints/2026-06-30-release-distribution-external-gates.md",
+  "merge_conflict_observer_proposal": {
+    "status": "prepared_pending_shared_review_and_native_validation",
+    "checkpoint": "conductor/checkpoints/2026-12-02-merge-conflict-observer-proposal.md",
+    "source_base": "18de17db661cea66904e6a61c2ad6521c3105076",
+    "standards_revision": "815472862ddc38564816363f1d7d98a9a83306dd",
+    "shared_state_prs": [
+      112,
+      113
+    ],
+    "caller": ".github/workflows/merge-conflict-reconcile.yml",
+    "live_healthpoint_access_performed": false,
+    "repository_write_authorized": false,
+    "merge_authorized": false,
+    "model_execution_authorized": false,
+    "receiving_run_verified": false
+  }
 }
