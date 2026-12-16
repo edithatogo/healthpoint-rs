@@ -81,3 +81,30 @@ https://github.com/edithatogo/healthpoint-rs/actions/runs/49923438984/job/153867
 Both Smithery cache steps now use the official v2 tag's exact commit
 d1527c8f67ef9af357290475d4af4b0fab8f12e0, also observed in the repository's earlier CI.
 No check, scanner, or publication policy changed. Final-head checks remain required.
+
+## Windows packaging and explicit MSRV follow-up
+
+At head 2d83c1ba371215e0318f7e14c8a34f92a39518ed, the copied privacy scanner
+and macOS MCPB bundle passed. The Windows bundle stopped before compilation because
+the hosted runner had no zip executable:
+https://github.com/edithatogo/healthpoint-rs/actions/runs/49925074725/job/153873634497
+
+The package script now creates ZIP-format MCPB archives with Python's standard
+zipfile module, already available alongside its manifest generator. It accepts
+the python3 or python executable; the bundle workflow installs Python 3.13.
+Metadata and build commands now use --locked. No packaging or privacy assertion
+was removed.
+
+The actual script passed an isolated synthetic-build qualification with no zip
+executable in PATH: Linux x64, Darwin arm64, and Windows x64 naming; the Windows
+case supplied only the python command. Checks covered archive root layout,
+manifest platform/architecture and binary entry point, binary contents and Unix
+execute bits, ZIP integrity, cleanup, and the existing bundle contract validator.
+This simulates packaging inputs on Linux; it does not claim native Windows or
+Rust compilation. Static preflight, Smithery static checks, shell syntax, and
+schema generation with no schema diff also passed.
+
+The repository's rust-toolchain.toml selects stable, which can override rustup's
+installed default. The existing MSRV job now invokes cargo +1.88.0 explicitly so
+its result measures Rust 1.88. Final-head platform, full-suite, actual MSRV,
+supply-chain, and privacy checks still must pass through normal admission.

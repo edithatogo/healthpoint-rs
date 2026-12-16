@@ -14,6 +14,10 @@ combined receiver #124. It includes source PR #101's exact unchanged workflow.
 - [x] Materialize hosted formatting and remove temporary qualification workflow.
 - [x] Repair inherited Smithery secret-condition syntax with manual publication
   opt-in and the token retained at step scope.
+- [x] Pin the inherited unavailable Smithery cache reference to the official v2 commit.
+- [x] Remove the Windows package script's external zip dependency and qualify
+  archive layout with synthetic builds through the existing bundle validator.
+- [x] Select cargo +1.88.0 explicitly in the MSRV job despite the stable toolchain file.
 - [ ] Pass the complete suite with the corrected server/discover request.
 - [ ] Pass actual Rust 1.88 compilation.
 - [ ] Pass final-head required platform/repository checks.

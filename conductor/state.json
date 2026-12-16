@@ -242,6 +242,18 @@
       "previous": "Swatinem/rust-cache@v3",
       "qualified_reference": "d1527c8f67ef9af357290475d4af4b0fab8f12e0",
       "reason": "The inherited v3 tag could not be resolved by the hosted runner; use the official v2 commit."
+    },
+    "packaging_repair": {
+      "reason": "The inherited Windows MCPB script required a zip executable absent from the hosted runner.",
+      "implementation": "Python standard-library ZIP writer; python3/python lookup; explicit Python 3.13 setup; locked Cargo metadata/build.",
+      "native_validation": "Actual script with synthetic Cargo builds and no zip on PATH passed Linux/Darwin/Windows naming, archive/manifest/binary permissions, integrity and existing bundle-validator checks; no native Rust or Windows compilation claimed.",
+      "prior_head": "2d83c1ba371215e0318f7e14c8a34f92a39518ed",
+      "prior_passed": [
+        "copied privacy scanner",
+        "macOS MCPB bundle"
+      ],
+      "msrv_command": "cargo +1.88.0 check --workspace --all-targets --locked",
+      "remaining": "Final-head complete suite, platform checks, actual Rust 1.88, supply-chain and privacy admission."
     }
   }
 }
