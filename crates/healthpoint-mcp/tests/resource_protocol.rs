@@ -128,7 +128,7 @@ impl SyntheticServer {
         }
 
         let missing = self.response("resources/read", json!({"uri": "healthpoint://unknown"}));
-        assert_eq!(missing["error"]["code"], -32002);
+        assert_eq!(missing["error"]["code"], if self.modern { -32602 } else { -32002 });
         let invalid_query = self.response("resources/read", json!({
             "uri": "healthpoint://query/services?limit=invalid"
         }));
