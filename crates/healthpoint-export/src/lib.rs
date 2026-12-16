@@ -200,14 +200,18 @@ mod tests {
 
     #[test]
     fn legacy_manifest_timestamps_and_schema_are_preserved() {
-        let manifest = ExportManifest::new(SourceProvenance::healthpoint("https://example.test"), false);
+        let manifest =
+            ExportManifest::new(SourceProvenance::healthpoint("https://example.test"), false);
         let mut value = serde_json::to_value(manifest).expect("serialize manifest");
         value["created_at"] = serde_json::json!("2026-07-01T00:34:56.123456789+12:00");
         value["provenance"]["retrieved_at"] = serde_json::json!("2026-06-30T12:34:56Z");
         let decoded: ExportManifest = serde_json::from_value(value).expect("read legacy manifest");
         let encoded = serde_json::to_value(&decoded).expect("serialize migrated manifest");
         assert_eq!(encoded["created_at"], "2026-06-30T12:34:56.123456789Z");
-        assert_eq!(encoded["provenance"]["retrieved_at"], "2026-06-30T12:34:56Z");
+        assert_eq!(
+            encoded["provenance"]["retrieved_at"],
+            "2026-06-30T12:34:56Z"
+        );
         assert_eq!(encoded["schema_version"], "healthpoint.export-manifest.v1");
         assert!(!decoded.contains_healthpoint_data);
 

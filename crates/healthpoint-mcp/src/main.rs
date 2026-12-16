@@ -573,18 +573,18 @@ impl ServerHandler for HealthpointMcpServer {
         _context: RequestContext<RoleServer>,
     ) -> Result<ListResourcesResult, McpError> {
         Ok(ListResourcesResult::with_all_items(vec![
-                Resource::new("healthpoint://diagnostic/status", "Diagnostic status")
-                    .with_description("Redacted runtime client configuration")
-                    .with_mime_type("application/json"),
-                Resource::new("healthpoint://api/access-notes", "API access notes")
-                    .with_description("Non-secret Healthpoint API endpoint and access notes")
-                    .with_mime_type("application/json"),
-                Resource::new("healthpoint://access/policy", "Access policy")
-                    .with_description("Conservative Healthpoint access and export policy")
-                    .with_mime_type("application/json"),
-            ])
-            .with_ttl_ms(0)
-            .with_cache_scope(CacheScope::Private))
+            Resource::new("healthpoint://diagnostic/status", "Diagnostic status")
+                .with_description("Redacted runtime client configuration")
+                .with_mime_type("application/json"),
+            Resource::new("healthpoint://api/access-notes", "API access notes")
+                .with_description("Non-secret Healthpoint API endpoint and access notes")
+                .with_mime_type("application/json"),
+            Resource::new("healthpoint://access/policy", "Access policy")
+                .with_description("Conservative Healthpoint access and export policy")
+                .with_mime_type("application/json"),
+        ])
+        .with_ttl_ms(0)
+        .with_cache_scope(CacheScope::Private))
     }
 
     async fn list_resource_templates(
@@ -593,24 +593,24 @@ impl ServerHandler for HealthpointMcpServer {
         _context: RequestContext<RoleServer>,
     ) -> Result<ListResourceTemplatesResult, McpError> {
         Ok(ListResourceTemplatesResult::with_all_items(vec![
-                ResourceTemplate::new("healthpoint://service/{id}", "HealthcareService")
-                    .with_description("Read one Healthpoint HealthcareService by FHIR id")
-                    .with_mime_type("application/json"),
-                ResourceTemplate::new("healthpoint://location/{id}", "Location")
-                    .with_description("Read one Healthpoint Location by FHIR id")
-                    .with_mime_type("application/json"),
-                ResourceTemplate::new("healthpoint://organization/{id}", "Organization")
-                    .with_description("Read one Healthpoint Organization by FHIR id")
-                    .with_mime_type("application/json"),
-                ResourceTemplate::new(
-                    "healthpoint://query/services?text={text}&region={region}&limit={limit}",
-                    "Service search query",
-                )
-                .with_description("Search Healthpoint HealthcareService records")
+            ResourceTemplate::new("healthpoint://service/{id}", "HealthcareService")
+                .with_description("Read one Healthpoint HealthcareService by FHIR id")
                 .with_mime_type("application/json"),
-            ])
-            .with_ttl_ms(0)
-            .with_cache_scope(CacheScope::Private))
+            ResourceTemplate::new("healthpoint://location/{id}", "Location")
+                .with_description("Read one Healthpoint Location by FHIR id")
+                .with_mime_type("application/json"),
+            ResourceTemplate::new("healthpoint://organization/{id}", "Organization")
+                .with_description("Read one Healthpoint Organization by FHIR id")
+                .with_mime_type("application/json"),
+            ResourceTemplate::new(
+                "healthpoint://query/services?text={text}&region={region}&limit={limit}",
+                "Service search query",
+            )
+            .with_description("Search Healthpoint HealthcareService records")
+            .with_mime_type("application/json"),
+        ])
+        .with_ttl_ms(0)
+        .with_cache_scope(CacheScope::Private))
     }
 
     async fn read_resource(

@@ -84,11 +84,15 @@ jobs:
           path: target/mcpb/*.mcpb
           if-no-files-found: error
       - name: Publish Smithery bundle
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' && secrets.SMITHERY_TOKEN }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' }}
         shell: bash
         env:
           SMITHERY_TOKEN: ${{ secrets.SMITHERY_TOKEN }}
         run: |
+          if [[ -z "${SMITHERY_TOKEN:-}" ]]; then
+            echo "Smithery publication skipped: no token is configured."
+            exit 0
+          fi
           npm install -g smithery
           for bundle in target/mcpb/*.mcpb; do
             smithery mcp publish "$bundle" -n edithatogo/healthpoint-rs

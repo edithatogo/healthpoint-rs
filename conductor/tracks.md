@@ -169,7 +169,7 @@ Tasks:
 
 ## Track 09 — Dependency maintenance
 
-Status: qualification pending
+Status: final required checks pending
 
 Dependency receiver #124 addresses the advisory and RMCP compatibility blockers
 for privacy PR #101. Historical foundation acceptance remains historical; current

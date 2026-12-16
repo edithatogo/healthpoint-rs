@@ -1,36 +1,62 @@
 # Dependency requalification — 17 December 2026
 
-## Scope and diagnosis
+## Scope and implementation
 
-- Inbox PR #101 head d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240:
-  eight checks passed; required Supply-chain policy failed on dependencies.
-- Existing dependency PR #124 head 6c373d60c65fca8cc1149d8c536f2fbf4e5aeabb:
-  RMCP 3.13 introduces resource list fields, a resource response envelope, and
-  the ServerConfig replacement for ServerInfo.
-- #124 is the receiver for the compatibility fix and dependency migration.
-  #101 remains a scoped privacy-workflow change.
+PR #101 at d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240 passes its privacy scanner
+but fails required supply-chain policy. Existing dependency PR #124 is the
+receiver. Its initial SDK bump had three resource API compile errors and a
+deprecated ServerInfo alias.
 
-## Candidate changes
+The repair uses exact RMCP 3.13, ServerConfig, complete-list constructors, and
+ReadResourceResponse with private zero-millisecond cache hints. Jiff replaces
+Chrono in provenance/export timestamps, retaining RFC 3339 and date-time schemas.
+Synthetic actual-binary tests cover legacy and discovery lifecycles.
 
-The candidate uses maintained Jiff instants, explicit date-time schemas, RMCP
-3.13 response constructors, private immediately-stale resource cache hints, and
-synthetic wire tests for both protocol lifecycles. Existing security policies,
-locked CI, review gates, access/licensing limits, and release version are retained.
+The inherited Smithery workflow directly referenced secrets in an if condition,
+which GitHub rejects. The empty-token check now occurs inside the existing
+publish-step shell. Manual publish=true opt-in and step-scoped token handling
+remain; no publication was performed. No security policy or release version
+was changed.
 
-## Validation status
+## Native evidence
 
-Source inspection and git diff --check passed for the initial implementation.
-Local Rust execution was unavailable after workspace reconnects; downloads did
-not complete and the shared filesystem reached capacity. A temporary read-only
-hosted workflow is used to generate a real Cargo lockfile, format the candidate,
-and exercise the qualification commands. No Rust pass is claimed at this stage.
+Official standalone Cargo 1.88 generated the targeted lock updates. Its archive
+was SHA-256 verified against the official 1.88 distribution manifest:
+856962610ee821648cee32e3d6abac667af7bb7ea6ec6f3d184cc31e66044f6b.
 
-Acceptance requires final-head Linux/macOS/Windows CI, Rust 1.88 compatibility,
-unchanged cargo-deny, and independent review. The historical June 2026 validation
-list in state.json is retained as historical evidence, not current acceptance.
+Cargo.lock SHA-256:
+c25424a2ef76fdb9e8b941e51e0741071d0178616fc29f83ce39ddf5fe68c413.
 
-## Follow-up
+All 258 selected registry checksums match the index. Declared dependency MSRVs
+do not exceed 1.88; 45 packages omit rust_version metadata, so actual compilation
+remains mandatory. All workspace crates declare 1.88. Chrono/timezone dependencies
+are absent. Locked offline workspace metadata, static preflight, eight generated
+schemas with no diff, JSON/TOML/YAML syntax, whitespace, and the Smithery
+empty-token guard passed locally. No native compilation/test pass is claimed.
 
-Review and apply the generated lock/source bytes, remove the temporary workflow,
-record exact final-head qualification, and refresh #101 only after the dependency
-receiver is admitted. See Track 09 and ADR 0010.
+## Hosted qualification
+
+Run https://github.com/edithatogo/healthpoint-rs/actions/runs/49915164153
+at c2b442dab893d7830c03742b79e6379e3cd104c5 generated the identical lock and
+formatted source bytes. Emitted SHA-256 digests were checked before integration.
+
+- Stable locked workspace check and Clippy with warnings denied: passed.
+- Timestamp/schema and legacy stdio regression tests: passed.
+- Discovery regression: failed because the test requested discover instead of
+  the SDK's server/discover. The literal is corrected; assertions are retained.
+- Actual Rust 1.88 compilation: skipped after that test failure; still required.
+- Unchanged cargo-deny: advisories, bans, licenses, and sources all passed.
+
+The complete test suite is not yet claimed as passing. The temporary workflow
+is removed after materializing the lock and formatting; normal locked CI must
+validate the final commit.
+
+## Actual merge gate and next step
+
+The live #101 merge box observed on 17 December says No approvals required,
+auto-merge enabled, and one required failing supply-chain check. June protection
+records are historical and do not override this current observation.
+
+Finish required final-head checks, record code review evidence, admit #124 through
+normal gates, then refresh #101 and verify its own required checks. Existing
+access/licensing boundaries remain.

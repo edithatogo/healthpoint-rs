@@ -34,9 +34,9 @@ impl SyntheticServer {
         let (sender, output) = mpsc::channel();
         let reader = thread::spawn(move || {
             for line in BufReader::new(stdout).lines() {
-                let message = line
-                    .map_err(|error| error.to_string())
-                    .and_then(|line| serde_json::from_str(&line).map_err(|error| error.to_string()));
+                let message = line.map_err(|error| error.to_string()).and_then(|line| {
+                    serde_json::from_str(&line).map_err(|error| error.to_string())
+                });
                 if sender.send(message).is_err() {
                     break;
                 }
@@ -102,18 +102,40 @@ impl SyntheticServer {
     fn exercise_resources(&mut self) {
         let resources = self.request("resources/list", json!({}));
         self.assert_resource_envelope(&resources);
-        assert_eq!(resources["resources"].as_array().expect("resources").len(), 3);
-        assert!(resources["resources"].as_array().expect("resources").iter().any(
-            |resource| resource["uri"] == "healthpoint://access/policy"
-        ));
+        assert_eq!(
+            resources["resources"].as_array().expect("resources").len(),
+            3
+        );
+        assert!(
+            resources["resources"]
+                .as_array()
+                .expect("resources")
+                .iter()
+                .any(|resource| resource["uri"] == "healthpoint://access/policy")
+        );
         let templates = self.request("resources/templates/list", json!({}));
         self.assert_resource_envelope(&templates);
-        assert_eq!(templates["resourceTemplates"].as_array().expect("templates").len(), 4);
+        assert_eq!(
+            templates["resourceTemplates"]
+                .as_array()
+                .expect("templates")
+                .len(),
+            4
+        );
 
         for (uri, expected_id) in [
-            ("healthpoint://service/svc-cervical-screening-1", "svc-cervical-screening-1"),
-            ("healthpoint://location/loc-auckland-clinic-1", "loc-auckland-clinic-1"),
-            ("healthpoint://organization/org-example-provider-1", "org-example-provider-1"),
+            (
+                "healthpoint://service/svc-cervical-screening-1",
+                "svc-cervical-screening-1",
+            ),
+            (
+                "healthpoint://location/loc-auckland-clinic-1",
+                "loc-auckland-clinic-1",
+            ),
+            (
+                "healthpoint://organization/org-example-provider-1",
+                "org-example-provider-1",
+            ),
         ] {
             let resource = self.request("resources/read", json!({"uri": uri}));
             self.assert_resource_envelope(&resource);
@@ -128,10 +150,16 @@ impl SyntheticServer {
         }
 
         let missing = self.response("resources/read", json!({"uri": "healthpoint://unknown"}));
-        assert_eq!(missing["error"]["code"], if self.modern { -32602 } else { -32002 });
-        let invalid_query = self.response("resources/read", json!({
-            "uri": "healthpoint://query/services?limit=invalid"
-        }));
+        assert_eq!(
+            missing["error"]["code"],
+            if self.modern { -32602 } else { -32002 }
+        );
+        let invalid_query = self.response(
+            "resources/read",
+            json!({
+                "uri": "healthpoint://query/services?limit=invalid"
+            }),
+        );
         assert_eq!(invalid_query["error"]["code"], -32602);
     }
 }
@@ -149,11 +177,14 @@ impl Drop for SyntheticServer {
 #[test]
 fn legacy_initialize_keeps_resource_wire_compatibility() {
     let mut server = SyntheticServer::start(false);
-    let initialized = server.request("initialize", json!({
-        "protocolVersion": "2025-11-25",
-        "capabilities": {},
-        "clientInfo": {"name": "healthpoint-synthetic-regression", "version": "1"}
-    }));
+    let initialized = server.request(
+        "initialize",
+        json!({
+            "protocolVersion": "2025-11-25",
+            "capabilities": {},
+            "clientInfo": {"name": "healthpoint-synthetic-regression", "version": "1"}
+        }),
+    );
     assert_eq!(initialized["protocolVersion"], "2025-11-25");
     server.send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
     server.exercise_resources();
@@ -162,7 +193,7 @@ fn legacy_initialize_keeps_resource_wire_compatibility() {
 #[test]
 fn discovery_resources_are_immediately_stale_and_private() {
     let mut server = SyntheticServer::start(true);
-    let discovered = server.request("discover", json!({}));
+    let discovered = server.request("server/discover", json!({}));
     assert!(discovered["capabilities"]["resources"].is_object());
     server.exercise_resources();
 }

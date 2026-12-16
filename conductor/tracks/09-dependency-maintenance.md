@@ -1,26 +1,32 @@
 # Track 09 — Dependency maintenance
 
-Status: qualification pending
+Status: final required checks pending
 
-Primary delivery unit: repair the existing dependency receiver #124 so that
-privacy scanner PR #101 can subsequently qualify on an accepted dependency graph.
+Primary delivery unit: repair dependency receiver #124 so that privacy scanner
+PR #101 can qualify on the accepted dependency graph.
 
-- [x] Diagnose the exact current CI failures in #101 and #124.
-- [x] Prepare RMCP 3.13 resource-response compatibility.
-- [x] Prepare maintained timestamp migration and synthetic regression tests.
-- [ ] Generate and review the Cargo lockfile from the proposed manifests.
-- [ ] Pass stable locked check/test/Clippy and Rust 1.88 check.
-- [ ] Pass unchanged cargo-deny policy.
-- [ ] Pass all required platform and repository checks on the final head.
-- [ ] Obtain the required independent review and admit the dependency receiver.
+- [x] Diagnose #101/#124 and adapt RMCP 3.13 resource responses and ServerConfig.
+- [x] Migrate maintained timestamps; preserve RFC 3339 and schema contracts.
+- [x] Generate and review Cargo.lock with actual Cargo 1.88.
+- [x] Confirm hosted/native generated locks are byte-identical.
+- [x] Pass stable locked check and Clippy in qualification.
+- [x] Pass unchanged cargo-deny advisories, bans, licenses, and sources.
+- [x] Materialize hosted formatting and remove temporary qualification workflow.
+- [x] Repair inherited Smithery secret-condition syntax with manual publication
+  opt-in and the token retained at step scope.
+- [ ] Pass the complete suite with the corrected server/discover request.
+- [ ] Pass actual Rust 1.88 compilation.
+- [ ] Pass final-head required platform/repository checks.
+- [ ] Record review evidence and admit the receiver through normal gates.
 - [ ] Refresh #101 and qualify its current head.
 
-Historical Track 01 completion records describe June 2026 evidence. They do not
-establish December 2026 dependency acceptance. See
-[ADR 0010](../decisions/0010-maintained-timestamps-and-rmcp.md) and the
-[current checkpoint](../checkpoints/2026-12-17-dependency-requalification.md).
+Initial qualification passed timestamp/schema and legacy protocol tests. The
+discovery test sent discover; the SDK method is server/discover. The corrected
+request preserves every resource/cache/error assertion.
 
-The temporary read-only qualification workflow generates candidate lock/source
-bytes for review when the local Rust environment is unavailable. It cannot write
-the repository and does not replace the existing locked CI or supply-chain gate.
-Remove it after applying the generated candidate bytes.
+Track 01's June evidence remains historical. The live #101 merge box observed
+17 December says no approvals required, auto-merge enabled, and one required
+supply-chain failure; do not infer a human-approval gate from historical state.
+
+See [ADR 0010](../decisions/0010-maintained-timestamps-and-rmcp.md) and the
+[current checkpoint](../checkpoints/2026-12-17-dependency-requalification.md).

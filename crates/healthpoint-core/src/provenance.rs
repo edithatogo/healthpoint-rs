@@ -51,12 +51,16 @@ mod tests {
             "2026-06-30T12:34:56.123456789+00:00",
             "2026-07-01T00:34:56.123456789+12:00",
         ] {
-            let mut value = serde_json::to_value(SourceProvenance::healthpoint("https://example.test"))
-                .expect("serialize synthetic provenance");
+            let mut value =
+                serde_json::to_value(SourceProvenance::healthpoint("https://example.test"))
+                    .expect("serialize synthetic provenance");
             value["retrieved_at"] = serde_json::json!(input);
             let decoded: SourceProvenance =
                 serde_json::from_value(value).expect("read legacy RFC 3339 timestamp");
-            assert_eq!(decoded.retrieved_at, input.parse::<Timestamp>().expect("instant"));
+            assert_eq!(
+                decoded.retrieved_at,
+                input.parse::<Timestamp>().expect("instant")
+            );
             let encoded = serde_json::to_value(&decoded).expect("serialize migrated provenance");
             assert!(encoded["retrieved_at"].is_string());
             assert_eq!(

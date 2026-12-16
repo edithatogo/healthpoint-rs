@@ -1,7 +1,7 @@
 # ADR 0010 — Maintained timestamps and RMCP 3.13 resource responses
 
 Date: 2026-12-17 (Australia/Brisbane)
-Status: proposed; dependency and protocol qualification required
+Status: implemented; final required checks pending
 Track: [09 — Dependency maintenance](../tracks/09-dependency-maintenance.md)
 
 ## Context
@@ -50,7 +50,7 @@ ignores, or branch-protection changes are part of this work.
 - Locked workspace check, tests, and Clippy; formatting; Rust 1.88 compatibility.
 - Required Linux/macOS/Windows CI and existing metadata/synthetic/secret checks.
 - cargo-deny under the existing deny.toml, without new ignores.
-- Current-head review under repository policy.
+- Record current-head review evidence and follow the repository's actual merge gates.
 - Privacy PR #101 must then refresh onto the accepted dependency graph and run
   its own required checks; this receiver does not make #101 green by itself.
 
