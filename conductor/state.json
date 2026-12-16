@@ -1,7 +1,7 @@
 {
   "project": "healthpoint-rs",
-  "status": "registry_closeout_complete_external_gates_pending",
-  "updated_at": "2026-06-30",
+  "status": "dependency_requalification_pending_external_gates_retained",
+  "updated_at": "2026-12-17",
   "context_model": "conductor",
   "default_branch": "main",
   "canonical_goal": "Rust-first Healthpoint API SDK, CLI, MCP server, and future open_social_data adapter",
@@ -205,5 +205,14 @@
     "monitor-mcp-so-created-status-for-public-listing",
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
-  "latest_checkpoint": "conductor/checkpoints/2026-06-30-release-distribution-external-gates.md"
+  "latest_checkpoint": "conductor/checkpoints/2026-12-17-dependency-requalification.md",
+  "validation_history_note": "The existing validated_in_current_environment entries record historical June 2026 evidence. December 2026 dependency qualification is separately tracked below.",
+  "dependency_requalification": {
+    "track": "conductor/tracks/09-dependency-maintenance.md",
+    "receiver_pr": 124,
+    "dependent_pr": 101,
+    "status": "candidate_prepared_hosted_qualification_pending",
+    "rust_api_change": "SourceProvenance.retrieved_at and ExportManifest.created_at use jiff::Timestamp; release compatibility review required",
+    "acceptance": "Final locked CI, unchanged cargo-deny, MSRV and independent review required"
+  }
 }

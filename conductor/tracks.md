@@ -166,3 +166,11 @@ Tasks:
 
 - [x] **Track: Smithery compliance hardening with CLI MCP validation**
 *Link: [./tracks/smithery_compliance_20260630/](./tracks/smithery_compliance_20260630/)*
+
+## Track 09 — Dependency maintenance
+
+Status: qualification pending
+
+Dependency receiver #124 addresses the advisory and RMCP compatibility blockers
+for privacy PR #101. Historical foundation acceptance remains historical; current
+acceptance is tracked in [Track 09](./tracks/09-dependency-maintenance.md).

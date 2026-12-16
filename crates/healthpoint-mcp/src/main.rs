@@ -10,9 +10,10 @@ use rmcp::{
     ErrorData as McpError, RoleServer, ServerHandler, ServiceExt,
     handler::server::wrapper::Parameters,
     model::{
-        GetPromptResult, Implementation, ListResourceTemplatesResult, ListResourcesResult,
-        PaginatedRequestParams, PromptMessage, ReadResourceRequestParams, ReadResourceResult,
-        Resource, ResourceContents, ResourceTemplate, Role, ServerCapabilities, ServerInfo,
+        CacheScope, GetPromptResult, Implementation, ListResourceTemplatesResult,
+        ListResourcesResult, PaginatedRequestParams, PromptMessage, ReadResourceRequestParams,
+        ReadResourceResponse, ReadResourceResult, Resource, ResourceContents, ResourceTemplate,
+        Role, ServerCapabilities, ServerConfig,
     },
     prompt, prompt_handler, prompt_router,
     schemars::JsonSchema,
@@ -549,8 +550,8 @@ impl HealthpointMcpServer {
 #[tool_handler]
 #[prompt_handler]
 impl ServerHandler for HealthpointMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_tools()
                 .enable_prompts()
@@ -571,8 +572,7 @@ impl ServerHandler for HealthpointMcpServer {
         _request: Option<PaginatedRequestParams>,
         _context: RequestContext<RoleServer>,
     ) -> Result<ListResourcesResult, McpError> {
-        Ok(ListResourcesResult {
-            resources: vec![
+        Ok(ListResourcesResult::with_all_items(vec![
                 Resource::new("healthpoint://diagnostic/status", "Diagnostic status")
                     .with_description("Redacted runtime client configuration")
                     .with_mime_type("application/json"),
@@ -582,10 +582,9 @@ impl ServerHandler for HealthpointMcpServer {
                 Resource::new("healthpoint://access/policy", "Access policy")
                     .with_description("Conservative Healthpoint access and export policy")
                     .with_mime_type("application/json"),
-            ],
-            next_cursor: None,
-            meta: None,
-        })
+            ])
+            .with_ttl_ms(0)
+            .with_cache_scope(CacheScope::Private))
     }
 
     async fn list_resource_templates(
@@ -593,8 +592,7 @@ impl ServerHandler for HealthpointMcpServer {
         _request: Option<PaginatedRequestParams>,
         _context: RequestContext<RoleServer>,
     ) -> Result<ListResourceTemplatesResult, McpError> {
-        Ok(ListResourceTemplatesResult {
-            resource_templates: vec![
+        Ok(ListResourceTemplatesResult::with_all_items(vec![
                 ResourceTemplate::new("healthpoint://service/{id}", "HealthcareService")
                     .with_description("Read one Healthpoint HealthcareService by FHIR id")
                     .with_mime_type("application/json"),
@@ -610,17 +608,16 @@ impl ServerHandler for HealthpointMcpServer {
                 )
                 .with_description("Search Healthpoint HealthcareService records")
                 .with_mime_type("application/json"),
-            ],
-            next_cursor: None,
-            meta: None,
-        })
+            ])
+            .with_ttl_ms(0)
+            .with_cache_scope(CacheScope::Private))
     }
 
     async fn read_resource(
         &self,
         request: ReadResourceRequestParams,
         _context: RequestContext<RoleServer>,
-    ) -> Result<ReadResourceResult, McpError> {
+    ) -> Result<ReadResourceResponse, McpError> {
         let uri = request.uri;
         let body = match uri.as_str() {
             "healthpoint://diagnostic/status" => {
@@ -660,7 +657,10 @@ impl ServerHandler for HealthpointMcpServer {
         };
         Ok(ReadResourceResult::new(vec![
             ResourceContents::text(body, uri).with_mime_type("application/json"),
-        ]))
+        ])
+        .with_ttl_ms(0)
+        .with_cache_scope(CacheScope::Private)
+        .into())
     }
 }
 
