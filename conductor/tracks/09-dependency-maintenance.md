@@ -2,8 +2,8 @@
 
 Status: final required checks pending
 
-Primary delivery unit: repair dependency receiver #124 so that privacy scanner
-PR #101 can qualify on the accepted dependency graph.
+Primary delivery unit: qualify the dependency graph and privacy baseline in
+combined receiver #124. It includes source PR #101's exact unchanged workflow.
 
 - [x] Diagnose #101/#124 and adapt RMCP 3.13 resource responses and ServerConfig.
 - [x] Migrate maintained timestamps; preserve RFC 3339 and schema contracts.
@@ -18,7 +18,9 @@ PR #101 can qualify on the accepted dependency graph.
 - [ ] Pass actual Rust 1.88 compilation.
 - [ ] Pass final-head required platform/repository checks.
 - [ ] Record review evidence and admit the receiver through normal gates.
-- [ ] Refresh #101 and qualify its current head.
+- [ ] Pass the copied privacy scanner on the combined receiver head.
+- [ ] Verify the accepted lock and exact scanner blob on main, then close #101
+  as superseded; retain the source PR until that verification.
 
 Initial qualification passed timestamp/schema and legacy protocol tests. The
 discovery test sent discover; the SDK method is server/discover. The corrected
@@ -30,3 +32,7 @@ supply-chain failure; do not infer a human-approval gate from historical state.
 
 See [ADR 0010](../decisions/0010-maintained-timestamps-and-rmcp.md) and the
 [current checkpoint](../checkpoints/2026-12-17-dependency-requalification.md).
+
+Privacy source: #101 head d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240,
+workflow blob f0264db28b6ccffc82366f6f1e6f771f83fb5c18. Scanner pins, repository profile,
+contents-read permission, and no-persisted-credentials checkout are unchanged.

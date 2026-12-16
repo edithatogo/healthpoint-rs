@@ -3,7 +3,7 @@
 ## Scope and implementation
 
 PR #101 at d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240 passes its privacy scanner
-but fails required supply-chain policy. Existing dependency PR #124 is the
+but fails required supply-chain policy. Existing dependency PR #124 is now the combined dependency and privacy
 receiver. Its initial SDK bump had three resource API compile errors and a
 deprecated ServerInfo alias.
 
@@ -57,6 +57,17 @@ The live #101 merge box observed on 17 December says No approvals required,
 auto-merge enabled, and one required failing supply-chain check. June protection
 records are historical and do not override this current observation.
 
-Finish required final-head checks, record code review evidence, admit #124 through
-normal gates, then refresh #101 and verify its own required checks. Existing
-access/licensing boundaries remain.
+Finish required final-head platform, Rust 1.88, security and privacy checks, record
+code review evidence, and admit #124 through normal gates. Verify the accepted
+lock and exact scanner blob on main before closing #101 as superseded. Preserve
+#101 until that verification; existing access/licensing boundaries remain.
+
+## Privacy baseline consolidation
+
+The receiver includes .github/workflows/privacy-secrets.yml copied unchanged from
+#101 head d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240, Git blob
+f0264db28b6ccffc82366f6f1e6f771f83fb5c18. The shared scanner pin, checkout pin,
+contents-read permission, no-persisted-credentials checkout, and default repository
+profile are unchanged. The combined unit reaches #101's intended outcome after
+one main admission, avoiding a second sequential qualification cycle. Its privacy
+check must pass on the combined head; historical source-PR success is insufficient.

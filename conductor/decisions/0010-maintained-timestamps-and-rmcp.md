@@ -51,8 +51,9 @@ ignores, or branch-protection changes are part of this work.
 - Required Linux/macOS/Windows CI and existing metadata/synthetic/secret checks.
 - cargo-deny under the existing deny.toml, without new ignores.
 - Record current-head review evidence and follow the repository's actual merge gates.
-- Privacy PR #101 must then refresh onto the accepted dependency graph and run
-  its own required checks; this receiver does not make #101 green by itself.
+- The exact privacy workflow from #101 is included in the combined receiver and
+  must pass on its current head. Verify its exact blob and the accepted lock on
+  main before closing source #101 as superseded.
 
 API references: [RMCP 3.13 server handler](https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.13.0/crates/rmcp/src/handler/server.rs),
 [model and cache hints](https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.13.0/crates/rmcp/src/model.rs),

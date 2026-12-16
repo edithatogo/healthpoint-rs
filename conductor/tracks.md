@@ -171,6 +171,6 @@ Tasks:
 
 Status: final required checks pending
 
-Dependency receiver #124 addresses the advisory and RMCP compatibility blockers
-for privacy PR #101. Historical foundation acceptance remains historical; current
+Combined receiver #124 qualifies the dependency graph and carries the exact
+privacy baseline from source PR #101. Historical foundation acceptance remains historical; current
 acceptance is tracked in [Track 09](./tracks/09-dependency-maintenance.md).
