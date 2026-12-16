@@ -71,3 +71,13 @@ contents-read permission, no-persisted-credentials checkout, and default reposit
 profile are unchanged. The combined unit reaches #101's intended outcome after
 one main admission, avoiding a second sequential qualification cycle. Its privacy
 check must pass on the combined head; historical source-PR success is insufficient.
+
+## Inherited cache-action reference repaired
+
+The combined head's macOS bundle job stopped during action resolution because
+Swatinem/rust-cache@v3 does not exist:
+https://github.com/edithatogo/healthpoint-rs/actions/runs/49923438984/job/153867878627
+
+Both Smithery cache steps now use the official v2 tag's exact commit
+d1527c8f67ef9af357290475d4af4b0fab8f12e0, also observed in the repository's earlier CI.
+No check, scanner, or publication policy changed. Final-head checks remain required.

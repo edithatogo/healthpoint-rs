@@ -237,6 +237,11 @@
       "path": ".github/workflows/privacy-secrets.yml",
       "blob": "f0264db28b6ccffc82366f6f1e6f771f83fb5c18",
       "unchanged": true
+    },
+    "cache_action_repair": {
+      "previous": "Swatinem/rust-cache@v3",
+      "qualified_reference": "d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+      "reason": "The inherited v3 tag could not be resolved by the hosted runner; use the official v2 commit."
     }
   }
 }
