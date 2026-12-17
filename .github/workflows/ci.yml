@@ -60,7 +60,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.88.0
       - uses: Swatinem/rust-cache@v2
       - name: Check MSRV
-        run: cargo check --workspace --all-targets --locked
+        run: cargo +1.88.0 check --workspace --all-targets --locked
 
   deny:
     name: Supply-chain policy

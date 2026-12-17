@@ -166,3 +166,11 @@ Tasks:
 
 - [x] **Track: Smithery compliance hardening with CLI MCP validation**
 *Link: [./tracks/smithery_compliance_20260630/](./tracks/smithery_compliance_20260630/)*
+
+## Track 09 — Dependency maintenance
+
+Status: final required checks pending
+
+Combined receiver #124 qualifies the dependency graph and carries the exact
+privacy baseline from source PR #101. Historical foundation acceptance remains historical; current
+acceptance is tracked in [Track 09](./tracks/09-dependency-maintenance.md).
