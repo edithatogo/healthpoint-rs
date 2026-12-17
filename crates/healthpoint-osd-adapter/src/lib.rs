@@ -217,7 +217,7 @@ pub fn location_rows(locations: &[LocationRecord]) -> Vec<Row> {
             );
             row.insert(
                 "retrieved_at".into(),
-                location.provenance.retrieved_at.to_rfc3339(),
+                location.provenance.retrieved_at.to_string(),
             );
             row
         })
@@ -250,7 +250,7 @@ pub fn organization_rows(organizations: &[OrganizationRecord]) -> Vec<Row> {
             );
             row.insert(
                 "retrieved_at".into(),
-                organization.provenance.retrieved_at.to_rfc3339(),
+                organization.provenance.retrieved_at.to_string(),
             );
             row
         })
@@ -286,7 +286,7 @@ fn service_row(service: &ServiceRecord) -> Row {
     );
     row.insert(
         "retrieved_at".into(),
-        service.provenance.retrieved_at.to_rfc3339(),
+        service.provenance.retrieved_at.to_string(),
     );
     row
 }

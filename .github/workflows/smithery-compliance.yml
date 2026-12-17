@@ -30,14 +30,14 @@ jobs:
     name: Validate MCP server
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.88.0
-      - uses: Swatinem/rust-cache@v3
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Install MCP validator
         run: python -m pip install --upgrade git+https://github.com/RHEcosystemAppEng/mcp-validation.git
       - name: Run static Smithery checks
@@ -66,11 +66,14 @@ jobs:
           - runner: windows-latest
             os: windows
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.88.0
-      - uses: Swatinem/rust-cache@v3
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
       - name: Build MCPB bundle
         shell: bash
         run: scripts/package-mcpb
@@ -84,11 +87,15 @@ jobs:
           path: target/mcpb/*.mcpb
           if-no-files-found: error
       - name: Publish Smithery bundle
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' && secrets.SMITHERY_TOKEN }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' }}
         shell: bash
         env:
           SMITHERY_TOKEN: ${{ secrets.SMITHERY_TOKEN }}
         run: |
+          if [[ -z "${SMITHERY_TOKEN:-}" ]]; then
+            echo "Smithery publication skipped: no token is configured."
+            exit 0
+          fi
           npm install -g smithery
           for bundle in target/mcpb/*.mcpb; do
             smithery mcp publish "$bundle" -n edithatogo/healthpoint-rs
