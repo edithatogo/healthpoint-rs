@@ -97,7 +97,7 @@ scripts/check-smithery-compliance.py
 Run protocol validation with the preferred CLI validator after installing `mcp-validation`:
 
 ```bash
-python3.13 -m pip install git+https://github.com/RHEcosystemAppEng/mcp-validation.git
+python3.13 -m pip install -r scripts/requirements-mcp-validation.txt
 scripts/validate-mcp-server fast
 ```
 

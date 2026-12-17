@@ -1,0 +1,6 @@
+# Qualified with Python 3.13; the validator requires Python >=3.10,<3.14.
+mcp-validation @ git+https://github.com/RHEcosystemAppEng/mcp-validation.git@39c150d5f91792bac95893c5ca695fa11d3c887f
+# The validator imports httpx directly but omits it from its package metadata.
+httpx==0.29.0
+# SDK 2 removed streamablehttp_client, which this validator still imports.
+mcp==1.30.0
