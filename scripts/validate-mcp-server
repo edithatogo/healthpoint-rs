@@ -20,8 +20,8 @@ fi
 if [[ -z "$VALIDATOR_BIN" ]]; then
   cat >&2 <<'MSG'
 mcp-validate is not installed.
-Install the preferred CLI validator with:
-  python3.13 -m pip install git+https://github.com/RHEcosystemAppEng/mcp-validation.git
+From the repository root, install the preferred CLI validator with:
+  python3.13 -m pip install -r scripts/requirements-mcp-validation.txt
 MSG
   exit 127
 fi
@@ -41,12 +41,15 @@ export HEALTHPOINT_AUTH_SCHEME="${HEALTHPOINT_AUTH_SCHEME:-none}"
 export HEALTHPOINT_GEO_SEARCH_MODE="${HEALTHPOINT_GEO_SEARCH_MODE:-healthpoint-lat-lon}"
 export HEALTHPOINT_TIMEOUT_SECS="${HEALTHPOINT_TIMEOUT_SECS:-5}"
 
+# Keep compilation outside the validator's protocol response timeout.
+(cd "$ROOT" && cargo build --locked -p healthpoint-mcp)
+
 # shellcheck disable=SC2086
 "$VALIDATOR_BIN" \
   --json-report "$REPORT_PATH" \
   --repo-url "https://github.com/edithatogo/healthpoint-rs" \
   $SCAN_FLAG \
   "$@" \
-  -- cargo run -p healthpoint-mcp
+  -- cargo run --locked --manifest-path "$ROOT/Cargo.toml" -p healthpoint-mcp
 
 echo "$REPORT_PATH"
