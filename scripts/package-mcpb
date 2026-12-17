@@ -4,14 +4,20 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 METADATA="$ROOT/packaging/mcpb/manifest-metadata.json"
 
-for command in cargo jq zip; do
+for command in cargo jq; do
   if ! command -v "$command" >/dev/null 2>&1; then
     echo "required command not found: $command" >&2
     exit 1
   fi
 done
 
-VERSION="$(cd "$ROOT" && cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "healthpoint-mcp") | .version' | head -n 1)"
+PYTHON_BIN="$(command -v python3 || command -v python || true)"
+if [[ -z "$PYTHON_BIN" ]]; then
+  echo "required command not found: Python 3" >&2
+  exit 1
+fi
+
+VERSION="$(cd "$ROOT" && cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "healthpoint-mcp") | .version' | head -n 1)"
 
 if [[ -z "${VERSION}" || "${VERSION}" == "null" ]]; then
   echo "could not determine healthpoint-mcp version" >&2
@@ -44,13 +50,13 @@ rm -rf "$BUILD_DIR"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 mkdir -p "$BUILD_DIR/bin" "$OUT_DIR"
 
-(cd "$ROOT" && cargo build --release -p healthpoint-mcp)
+(cd "$ROOT" && cargo build --release --locked -p healthpoint-mcp)
 cp "$ROOT/target/release/$BIN_NAME" "$BUILD_DIR/bin/$BIN_NAME"
 cp "$ROOT/README.md" "$BUILD_DIR/README.md"
 cp "$ROOT/LICENSE" "$BUILD_DIR/LICENSE"
 cp "$ROOT/server.json" "$BUILD_DIR/server.json"
 
-python3 - "$METADATA" "$BUILD_DIR/manifest.json" "$VERSION" "$OS" "$ARCH" "$BIN_NAME" <<'PY'
+"$PYTHON_BIN" - "$METADATA" "$BUILD_DIR/manifest.json" "$VERSION" "$OS" "$ARCH" "$BIN_NAME" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -109,10 +115,15 @@ manifest = {
 Path(manifest_path).write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n")
 PY
 
-if ! command -v zip &> /dev/null; then
-  echo "error: zip is required but not installed" >&2
-  exit 1
-fi
+"$PYTHON_BIN" - "$BUILD_DIR" "$BUNDLE" <<'PY'
+from pathlib import Path
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile
 
-(cd "$BUILD_DIR" && zip -qr "$BUNDLE" .)
+build_dir, bundle_path = map(Path, sys.argv[1:])
+with ZipFile(bundle_path, "w", compression=ZIP_DEFLATED) as bundle:
+    for path in sorted(build_dir.rglob("*")):
+        if path.is_file():
+            bundle.write(path, path.relative_to(build_dir).as_posix())
+PY
 echo "$BUNDLE"
