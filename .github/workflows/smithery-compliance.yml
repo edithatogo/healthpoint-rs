@@ -37,7 +37,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Install MCP validator
         run: python -m pip install --upgrade git+https://github.com/RHEcosystemAppEng/mcp-validation.git
       - name: Run static Smithery checks
@@ -73,7 +73,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Build MCPB bundle
         shell: bash
         run: scripts/package-mcpb
