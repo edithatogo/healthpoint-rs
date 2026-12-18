@@ -51,7 +51,7 @@ url = { version = "2", features = ["serde"] }
 uuid = { version = "1", features = ["serde", "v7"] }
 
 # Keep the SDK release exact for qualification; disable its optional Chrono integration.
-rmcp = { version = "=3.13.0", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
+rmcp = { version = "=3.16.0", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
 
 healthpoint-core = { version = "0.1.0", path = "crates/healthpoint-core" }
 healthpoint-fhir = { version = "0.1.0", path = "crates/healthpoint-fhir" }
