@@ -59,7 +59,7 @@ Primary validator: `RHEcosystemAppEng/mcp-validation`.
 Install:
 
 ```bash
-python3.13 -m pip install git+https://github.com/RHEcosystemAppEng/mcp-validation.git
+python3.13 -m pip install -r scripts/requirements-mcp-validation.txt
 ```
 
 Run fast local validation:
