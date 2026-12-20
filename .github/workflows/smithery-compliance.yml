@@ -37,7 +37,7 @@ jobs:
         with:
           toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           # Upstream mcp-validation requires Python >=3.10,<3.14.
           python-version: "3.13"
@@ -50,7 +50,7 @@ jobs:
       - name: Run MCP protocol validator
         run: scripts/validate-mcp-server fast
       - name: Upload MCP validation report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: mcp-validation-report
@@ -76,7 +76,7 @@ jobs:
         with:
           toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
       - name: Test Smithery prerequisites
@@ -88,7 +88,7 @@ jobs:
         shell: bash
         run: scripts/check-smithery-compliance.py
       - name: Upload MCPB bundle
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: healthpoint-rs-mcpb-${{ matrix.os }}
           path: target/mcpb/*.mcpb
