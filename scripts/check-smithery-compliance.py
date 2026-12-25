@@ -182,8 +182,11 @@ def validate_contract() -> None:
 
 
 def validate_script() -> None:
-    if not PACKAGE_SCRIPT.exists() or not PACKAGE_SCRIPT.stat().st_mode & 0o111:
-        fail("scripts/package-mcpb must exist and be executable")
+    if not PACKAGE_SCRIPT.is_file():
+        fail("scripts/package-mcpb must exist as a file")
+    # Windows invokes this script through Bash and does not expose Unix execute bits.
+    if sys.platform != "win32" and not PACKAGE_SCRIPT.stat().st_mode & 0o111:
+        fail("scripts/package-mcpb must be executable on Unix")
 
 
 def validate_bundle(path: Path) -> None:

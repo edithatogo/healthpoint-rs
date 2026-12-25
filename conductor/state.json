@@ -1,7 +1,7 @@
 {
   "project": "healthpoint-rs",
-  "status": "registry_closeout_complete_external_gates_pending",
-  "updated_at": "2026-11-20",
+  "status": "smithery_validation_repair_pending_final_ci",
+  "updated_at": "2026-12-17",
   "context_model": "conductor",
   "default_branch": "main",
   "canonical_goal": "Rust-first Healthpoint API SDK, CLI, MCP server, and future open_social_data adapter",
@@ -43,7 +43,7 @@
     "rmcp_uses_crates_io_release",
     "crates_io_publish_workflow_requires_CARGO_REGISTRY_TOKEN",
     "mcp_registry_submission_workflow_requires_published_crates_and_registry_credentials",
-    "main_branch_protection_requires_review_and_required_checks",
+    "main_branch_protection_requires_checks_no_approval_gate_observed_20261217",
     "glama_registry_metadata_requires_explicit_user_endpoint",
     "repository_auto_merge_enabled_for_review_gated_prs",
     "branch_protection_required_checks_use_actual_job_names",
@@ -205,8 +205,7 @@
     "monitor-mcp-so-created-status-for-public-listing",
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
-  "latest_checkpoint": "conductor/checkpoints/2026-11-20-bounded-parser-fuzzing.md",
-  "parser_fuzzing": {
+    "parser_fuzzing": {
     "status": "native_tests_passed_local_campaign_interrupted_hosted_ci_pending",
     "scope": [
       "FHIR raw value/provenance preservation",
@@ -217,5 +216,90 @@
     "details": "fuzz/README.md",
     "limits": "Synthetic data only; no live profile or API/terms qualification; stable/MSRV and existing external gates remain unchanged.",
     "campaign_evidence": "Earlier draft campaign interrupted by SIGKILL after 21,548 executions; final harness sanitizer execution remains pending."
+  },
+    "grype_rollout": {
+    "status": "implemented_hosted_qualification_pending",
+    "checkpoint": "conductor/checkpoints/2026-11-20-grype-dependency-gate.md",
+    "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
+  
+  },
+  "latest_checkpoint": "conductor/checkpoints/2026-12-17-smithery-validation-followup.md",
+  "validation_history_note": "Legacy implemented_surfaces and validated_in_current_environment arrays retain June 2026 evidence. December dependency qualification and actual merge-gate observations are separate.",
+  "dependency_requalification": {
+    "track": "conductor/tracks/09-dependency-maintenance.md",
+    "receiver_pr": 124,
+    "status": "accepted",
+    "cargo_lock_sha256": "c25424a2ef76fdb9e8b941e51e0741071d0178616fc29f83ce39ddf5fe68c413",
+    "qualification_run": "https://github.com/edithatogo/healthpoint-rs/actions/runs/49915164153",
+    "qualified": [
+      "stable locked workspace check",
+      "locked Clippy with warnings denied",
+      "timestamp/schema tests",
+      "legacy stdio protocol",
+      "unchanged cargo-deny: advisories, bans, licenses, sources"
+    ],
+    "pending": [],
+    "actual_merge_gate_observation": "Live #101 on 2026-12-17: no approvals required; auto-merge enabled; one required supply-chain failure.",
+    "rust_api_change": "Public provenance/export timestamp fields use jiff::Timestamp; release compatibility review required",
+    "delivery": "qualify dependency graph and privacy baseline in combined receiver #124",
+    "source_pr": 101,
+    "privacy_source": {
+      "pr": 101,
+      "head": "d6cdf2f9b71f1699cd1533c6fe999c97f8b5a240",
+      "path": ".github/workflows/privacy-secrets.yml",
+      "blob": "f0264db28b6ccffc82366f6f1e6f771f83fb5c18",
+      "unchanged": true
+    },
+    "cache_action_repair": {
+      "previous": "Swatinem/rust-cache@v3",
+      "qualified_reference": "d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+      "reason": "The inherited v3 tag could not be resolved by the hosted runner; use the official v2 commit."
+    },
+    "packaging_repair": {
+      "reason": "The inherited Windows MCPB script required a zip executable absent from the hosted runner.",
+      "implementation": "Python standard-library ZIP writer; python3/python lookup; explicit Python 3.13 setup; locked Cargo metadata/build.",
+      "native_validation": "Actual script with synthetic Cargo builds and no zip on PATH passed Linux/Darwin/Windows naming, archive/manifest/binary permissions, integrity and existing bundle-validator checks; no native Rust or Windows compilation claimed.",
+      "prior_head": "2d83c1ba371215e0318f7e14c8a34f92a39518ed",
+      "prior_passed": [
+        "copied privacy scanner",
+        "macOS MCPB bundle"
+      ],
+      "msrv_command": "cargo +1.88.0 check --workspace --all-targets --locked",
+      "remaining": "Two additional Smithery validation prerequisites are addressed in the current follow-up; their final hosted qualification is pending."
+    },
+    "accepted_head": "dabf9db64450c3823907c1321f9875f48d00a6a7",
+    "merge_commit": "703073f5f8f546bc5a3459233ec484048de473ee",
+    "accepted_validation": [
+      "all eight required checks",
+      "Linux/macOS/Windows full workspace tests",
+      "actual cargo +1.88.0 check --workspace --all-targets --locked",
+      "unchanged supply-chain policy",
+      "copied privacy scanner",
+      "exact lock and scanner verified on main; source #101 closed and branch preserved"
+    ]
+  },
+  "smithery_validation_followup": {
+    "base": "70371ef22c9220b3f6ef85f3a993147166522d7c",
+    "status": "native_protocol_passed_final_hosted_checks_pending",
+    "requirements": "scripts/requirements-mcp-validation.txt",
+    "validator_revision": "39c150d5f91792bac95893c5ca695fa11d3c887f",
+    "httpx": "0.29.0",
+    "mcp_sdk": "1.30.0",
+    "validator_python": "3.13",
+    "runtime_constraints": "Upstream declares Python >=3.10,<3.14 and imports the SDK-1 streamablehttp_client API.",
+    "platform_contract": "Require a regular package-script file everywhere and retain Unix execute-bit validation outside win32.",
+    "native_passed": [
+      "five platform prerequisite regressions",
+      "Smithery static checks",
+      "metadata preflight",
+      "eight schemas with no diff",
+      "shell syntax and whitespace",
+      "clean pinned CLI install, pip check and mcp-validate --help",
+      "actual synthetic MCP protocol, capabilities, ping and error handling with pinned validator"
+    ],
+    "pending": [
+      "final hosted Smithery platform/protocol jobs",
+      "normal required checks and admission"
+    ]
   }
 }

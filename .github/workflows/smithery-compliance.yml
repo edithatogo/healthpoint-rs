@@ -7,6 +7,8 @@ on:
       - packaging/mcpb/**
       - scripts/package-mcpb
       - scripts/check-smithery-compliance.py
+      - scripts/tests/test_smithery_compliance.py
+      - scripts/requirements-mcp-validation.txt
       - scripts/validate-mcp-server
       - docs/smithery-compliance-playbook.md
       - docs/smithery-compliance-contract.md
@@ -30,22 +32,25 @@ jobs:
     name: Validate MCP server
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.88.0
-      - uses: Swatinem/rust-cache@v3
-      - uses: actions/setup-python@v6
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-python@v7
         with:
+          # Upstream mcp-validation requires Python >=3.10,<3.14.
           python-version: "3.13"
+      - name: Test Smithery prerequisites
+        run: python -m unittest discover -s scripts/tests -v
       - name: Install MCP validator
-        run: python -m pip install --upgrade git+https://github.com/RHEcosystemAppEng/mcp-validation.git
+        run: python -m pip install --upgrade -r scripts/requirements-mcp-validation.txt
       - name: Run static Smithery checks
         run: scripts/check-smithery-compliance.py
       - name: Run MCP protocol validator
         run: scripts/validate-mcp-server fast
       - name: Upload MCP validation report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: mcp-validation-report
@@ -66,11 +71,16 @@ jobs:
           - runner: windows-latest
             os: windows
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.88.0
-      - uses: Swatinem/rust-cache@v3
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Test Smithery prerequisites
+        run: python -m unittest discover -s scripts/tests -v
       - name: Build MCPB bundle
         shell: bash
         run: scripts/package-mcpb
@@ -78,17 +88,21 @@ jobs:
         shell: bash
         run: scripts/check-smithery-compliance.py
       - name: Upload MCPB bundle
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: healthpoint-rs-mcpb-${{ matrix.os }}
           path: target/mcpb/*.mcpb
           if-no-files-found: error
       - name: Publish Smithery bundle
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' && secrets.SMITHERY_TOKEN }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_smithery == 'true' }}
         shell: bash
         env:
           SMITHERY_TOKEN: ${{ secrets.SMITHERY_TOKEN }}
         run: |
+          if [[ -z "${SMITHERY_TOKEN:-}" ]]; then
+            echo "Smithery publication skipped: no token is configured."
+            exit 0
+          fi
           npm install -g smithery
           for bundle in target/mcpb/*.mcpb; do
             smithery mcp publish "$bundle" -n edithatogo/healthpoint-rs
