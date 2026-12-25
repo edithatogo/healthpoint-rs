@@ -205,6 +205,12 @@
     "monitor-mcp-so-created-status-for-public-listing",
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
+    "grype_rollout": {
+    "status": "implemented_hosted_qualification_pending",
+    "checkpoint": "conductor/checkpoints/2026-11-20-grype-dependency-gate.md",
+    "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
+  
+  },
   "latest_checkpoint": "conductor/checkpoints/2026-12-17-smithery-validation-followup.md",
   "validation_history_note": "Legacy implemented_surfaces and validated_in_current_environment arrays retain June 2026 evidence. December dependency qualification and actual merge-gate observations are separate.",
   "dependency_requalification": {
