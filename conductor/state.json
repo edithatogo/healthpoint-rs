@@ -238,12 +238,15 @@
     "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
   
   },
-  "latest_checkpoint": "conductor/checkpoints/2026-12-28-local-maintenance.md",
+  "latest_checkpoint": "conductor/checkpoints/2026-12-28-maintenance-validation.md",
   "local_maintenance": {
-    "status": "proposed_pending_hosted_checks",
-    "checkpoint": "conductor/checkpoints/2026-12-28-local-maintenance.md",
+    "status": "bytecode_fix_pending_receiving_preview",
+    "prior_preview": 52270201923,
+    "prior_assignment_matched": false,
+    "prior_branch_published": false,
+    "checkpoint": "conductor/checkpoints/2026-12-28-maintenance-validation.md",
     "caller": ".github/workflows/local-agent-maintenance.yml",
-    "standards_revision": "a5f4bb000798775117aa7d6b9354da4fbdaf5738",
+    "standards_revision": "06cbb4d763719f0ef00ea22b519c9f496482b8de",
     "dry_run_default": true,
     "allow_write_branch_default": false
   },
