@@ -1,7 +1,7 @@
 {
   "project": "healthpoint-rs",
   "status": "smithery_validation_repair_pending_final_ci",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "context_model": "conductor",
   "default_branch": "main",
   "canonical_goal": "Rust-first Healthpoint API SDK, CLI, MCP server, and future open_social_data adapter",
@@ -206,7 +206,7 @@
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
   "merge_conflict_observer_proposal": {
-    "status": "pin_refresh_pending_native_checks_and_receiving_run",
+    "status": "pin_received_on_main",
     "checkpoint": "conductor/checkpoints/2026-12-27-observer-pin.md",
     "source_base": "ac04d3bce210f49b015713c38a5b4aeb4e4a1b49",
     "standards_revision": "f94e23c96bc1a5804a15a0c13d718cc304c72c40",
@@ -215,7 +215,9 @@
     "repository_write_authorized": false,
     "merge_authorized": false,
     "model_execution_authorized": false,
-    "receiving_run_verified": false,
+    "receiving_run_verified": true,
+    "receiving_commit": "688b290951b1fb438b8702e68b0e466132c3628d",
+    "receiving_run": 52261669848,
     "prior_checkpoint": "conductor/checkpoints/2026-12-02-merge-conflict-observer-proposal.md"
   },
     "parser_fuzzing": {
@@ -236,7 +238,15 @@
     "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
   
   },
-  "latest_checkpoint": "conductor/checkpoints/2026-12-27-observer-pin.md",
+  "latest_checkpoint": "conductor/checkpoints/2026-12-28-local-maintenance.md",
+  "local_maintenance": {
+    "status": "proposed_pending_hosted_checks",
+    "checkpoint": "conductor/checkpoints/2026-12-28-local-maintenance.md",
+    "caller": ".github/workflows/local-agent-maintenance.yml",
+    "standards_revision": "a5f4bb000798775117aa7d6b9354da4fbdaf5738",
+    "dry_run_default": true,
+    "allow_write_branch_default": false
+  },
   "validation_history_note": "Legacy implemented_surfaces and validated_in_current_environment arrays retain June 2026 evidence. December dependency qualification and actual merge-gate observations are separate.",
   "dependency_requalification": {
     "track": "conductor/tracks/09-dependency-maintenance.md",
