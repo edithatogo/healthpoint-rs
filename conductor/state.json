@@ -1,7 +1,7 @@
 {
   "project": "healthpoint-rs",
   "status": "smithery_validation_repair_pending_final_ci",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-27",
   "context_model": "conductor",
   "default_branch": "main",
   "canonical_goal": "Rust-first Healthpoint API SDK, CLI, MCP server, and future open_social_data adapter",
@@ -205,21 +205,18 @@
     "monitor-mcp-so-created-status-for-public-listing",
     "obtain-healthpoint-written-approval-before-production-or-public-data-release"
   ],
-    "merge_conflict_observer_proposal": {
-    "status": "prepared_pending_shared_review_and_native_validation",
-    "checkpoint": "conductor/checkpoints/2026-12-02-merge-conflict-observer-proposal.md",
-    "source_base": "18de17db661cea66904e6a61c2ad6521c3105076",
-    "standards_revision": "815472862ddc38564816363f1d7d98a9a83306dd",
-    "shared_state_prs": [
-      112,
-      113
-    ],
+  "merge_conflict_observer_proposal": {
+    "status": "pin_refresh_pending_native_checks_and_receiving_run",
+    "checkpoint": "conductor/checkpoints/2026-12-27-observer-pin.md",
+    "source_base": "ac04d3bce210f49b015713c38a5b4aeb4e4a1b49",
+    "standards_revision": "f94e23c96bc1a5804a15a0c13d718cc304c72c40",
     "caller": ".github/workflows/merge-conflict-reconcile.yml",
     "live_healthpoint_access_performed": false,
     "repository_write_authorized": false,
     "merge_authorized": false,
     "model_execution_authorized": false,
-    "receiving_run_verified": false
+    "receiving_run_verified": false,
+    "prior_checkpoint": "conductor/checkpoints/2026-12-02-merge-conflict-observer-proposal.md"
   },
     "parser_fuzzing": {
     "status": "native_tests_passed_local_campaign_interrupted_hosted_ci_pending",
@@ -239,7 +236,7 @@
     "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
   
   },
-  "latest_checkpoint": "conductor/checkpoints/2026-12-17-smithery-validation-followup.md",
+  "latest_checkpoint": "conductor/checkpoints/2026-12-27-observer-pin.md",
   "validation_history_note": "Legacy implemented_surfaces and validated_in_current_environment arrays retain June 2026 evidence. December dependency qualification and actual merge-gate observations are separate.",
   "dependency_requalification": {
     "track": "conductor/tracks/09-dependency-maintenance.md",
