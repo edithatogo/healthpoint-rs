@@ -3,7 +3,7 @@
 This playbook is the reusable checklist for improving Smithery score and verification for local stdio MCP servers. It is written from the `healthpoint-rs` hardening pass but should apply to other MCP repos with minimal changes.
 
 The source-of-truth contract for this repo lives in
-[`docs/smithery-compliance-contract.md`](docs/smithery-compliance-contract.md).
+[`docs/smithery-compliance-contract.md`](smithery-compliance-contract.md).
 
 ## Score strategy
 
