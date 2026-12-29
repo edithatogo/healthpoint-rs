@@ -1,7 +1,7 @@
 {
   "project": "healthpoint-rs",
   "status": "smithery_validation_repair_pending_final_ci",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "context_model": "conductor",
   "default_branch": "main",
   "canonical_goal": "Rust-first Healthpoint API SDK, CLI, MCP server, and future open_social_data adapter",
@@ -238,7 +238,7 @@
     "scope": "Resolved Cargo.lock source inventory; critical release gate and advisory source scans; no runtime or data/licensing change"
   
   },
-  "latest_checkpoint": "conductor/checkpoints/2026-12-28-maintenance-validation.md",
+  "latest_checkpoint": "conductor/checkpoints/2026-12-29-smithery-contract-link.md",
   "local_maintenance": {
     "status": "bytecode_fix_pending_receiving_preview",
     "prior_preview": 52270201923,
